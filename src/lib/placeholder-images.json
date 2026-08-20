@@ -1,0 +1,82 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant spread of delicious food on a table.",
+      "imageUrl": "https://images.unsplash.com/photo-1558649332-07f21970d309?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmb29kJTIwc3ByZWFkfGVufDB8fHx8MTc2NDM3MjEwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food spread"
+    },
+    {
+      "id": "restaurant-1",
+      "description": "Exterior of a modern Italian restaurant.",
+      "imageUrl": "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpdGFsaWFuJTIwcmVzdGF1cmFudHxlbnwwfHx8fDE3NjQzNzk4NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "italian restaurant"
+    },
+    {
+      "id": "restaurant-2",
+      "description": "Cozy interior of a sushi bar.",
+      "imageUrl": "https://images.unsplash.com/photo-1725122194872-ace87e5a1a8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdXNoaSUyMGJhcnxlbnwwfHx8fDE3NjQ0MDY2NjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi bar"
+    },
+    {
+      "id": "restaurant-3",
+      "description": "A vibrant street food stall.",
+      "imageUrl": "https://images.unsplash.com/photo-1599033183537-54ff77f58f75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb29kJTIwc3RhbGx8ZW58MHx8fHwxNzY0MzA0OTUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food stall"
+    },
+    {
+      "id": "restaurant-4",
+      "description": "A classic American diner exterior.",
+      "imageUrl": "https://images.unsplash.com/photo-1555992336-fb0d29498b13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbWVyaWNhbiUyMGRpbmVyfGVufDB8fHx8MTc2NDM3OTg2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "american diner"
+    },
+    {
+      "id": "menu-item-pizza",
+      "description": "A delicious pepperoni pizza.",
+      "imageUrl": "https://images.unsplash.com/photo-1544982503-9f984c14501a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXBwZXJvbmklMjBwaXp6YXxlbnwwfHx8fDE3NjQzNjIxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pepperoni pizza"
+    },
+    {
+      "id": "menu-item-pasta",
+      "description": "A bowl of spaghetti carbonara.",
+      "imageUrl": "https://images.unsplash.com/photo-1719250726371-b4076d48ce6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzcGFnaGV0dGklMjBjYXJib25hcmF8ZW58MHx8fHwxNzY0MzMwMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spaghetti carbonara"
+    },
+    {
+      "id": "menu-item-sushi",
+      "description": "A platter of assorted sushi rolls.",
+      "imageUrl": "https://images.unsplash.com/photo-1663334038419-71e6f82e333f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MHx8fHwxNzY0MzYxMjQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi platter"
+    },
+    {
+      "id": "menu-item-ramen",
+      "description": "A steaming bowl of tonkotsu ramen.",
+      "imageUrl": "https://images.unsplash.com/photo-1585225010499-e5d61026b932?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0b25rb3RzdSUyMHJhbWVufGVufDB8fHx8MTc2NDQwNjY2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tonkotsu ramen"
+    },
+    {
+      "id": "menu-item-tacos",
+      "description": "Three delicious-looking tacos.",
+      "imageUrl": "https://images.unsplash.com/photo-1619301920463-a37f1764eb83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHJlZXQlMjB0YWNvc3xlbnwwfHx8fDE3NjQzMTAzMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "street tacos"
+    },
+    {
+      "id": "menu-item-burger",
+      "description": "A juicy cheeseburger with fries.",
+      "imageUrl": "https://images.unsplash.com/photo-1571161932870-41bc96691d58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqdWljeSUyMGJ1cmdlcnxlbnwwfHx8fDE3NjQzNzIxMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "juicy burger"
+    },
+    {
+      "id": "ai-recommendation-banner",
+      "description": "Abstract AI visualization with food elements.",
+      "imageUrl": "https://images.unsplash.com/photo-1596484313727-98044920e00f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGZvb2R8ZW58MHx8fHwxNzY0NDA3ODY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract food"
+    },
+    {
+      "id": "order-tracking-map",
+      "description": "A stylized map for order tracking.",
+      "imageUrl": "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2NDM4MjQyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    }
+  ]
+}

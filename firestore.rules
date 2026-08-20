@@ -1,0 +1,193 @@
+/**
+ * This ruleset enforces a security model with two distinct zones: a public-read
+ * area for restaurant and menu data, and a private, user-owned area for
+ * profiles and orders.
+ *
+ * Core Philosophy:
+ * The rules establish a strict separation between shared, public-facing content
+ * and private user data. The `/restaurants` collection and its subcollections are
+ * readable by anyone to allow browsing, but all write operations are currently
+ * disabled for security. The `/users` collection enforces a strict ownership model,
+ * ensuring users can only access and modify their own documents.
+ *
+ * Data Structure:
+ * - /restaurants/{restaurantId}/... : Publicly readable restaurant, menu, and item data.
+ * - /users/{userId}/... : Private user data, including profiles and order history.
+ *
+ * Key Security Decisions:
+ * - Public Restaurant Data: Restaurant, menu, and menu item data is globally
+ *   readable (`get`, `list`) to facilitate the app's browsing functionality.
+ * - Write Lock on Restaurants: All write operations (`create`, `update`, `delete`)
+ *   on the `/restaurants` tree are currently disabled. To enable secure writes,
+ *   the 'Restaurant', 'Menu', and 'MenuItem' data models must be updated to
+ *   include an ownerId field (e.g., `ownerId: "some_user_uid"`).
+ * - Strict User Ownership: All data under `/users/{userId}` is strictly confined
+ *   to the authenticated user whose UID matches `{userId}`.
+ * - No User Listing: Listing the top-level `/users` collection is explicitly
+ *   disallowed to protect user privacy.
+ * - Relational Integrity: On creation, rules validate that key IDs within a
+ *   document (e.g., `userId` in an order) match the IDs in the document path.
+ *   On update, these key IDs are enforced as immutable to prevent re-associating
+ *   documents.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------------
+    // Helper Functions
+    // ------------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the requesting user's UID matches the provided userId.
+     * This is the primary function for enforcing document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for safe updates/deletes.
+     * Prevents operations on documents that do not exist.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * On create, validates that the new document's 'userId' field matches
+     * the authenticated user's UID.
+     */
+    function isCreatingOwnedDoc(userId) {
+      return isOwner(userId) && request.resource.data.userId == userId;
+    }
+
+    /**
+     * On update, ensures the 'userId' field cannot be changed.
+     */
+    function isUserIdImmutable() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    /**
+     * On update, ensures the 'orderId' field cannot be changed.
+     */
+    function isOrderIdImmutable() {
+      return request.resource.data.orderId == resource.data.orderId;
+    }
+
+    /**
+     * On update, ensures the document's 'id' field cannot be changed.
+     */
+    function isIdImmutable() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    // ------------------------------------------------------------------------
+    // Public Collections (/restaurants)
+    // ------------------------------------------------------------------------
+
+    /**
+     * @description Publicly readable restaurant information. Writes are disabled.
+     * @path /restaurants/{restaurantId}
+     * @allow (get) Any user, signed in or not, can read a restaurant's details.
+     * @deny (create) No user can create a new restaurant document.
+     * @principle Public read access for browsing, secure default for writes.
+     */
+    match /restaurants/{restaurantId} {
+      allow get, list: if true;
+
+      // CRITICAL: Cannot implement owner-only writes. The 'Restaurant' entity is missing an 'ownerId' or 'authorId' field.
+      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow update: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+
+      /**
+       * @description Publicly readable menu information. Writes are disabled.
+       * @path /restaurants/{restaurantId}/menus/{menuId}
+       * @allow (list) Any user can list the menus for a given restaurant.
+       * @deny (update) No user can modify an existing menu.
+       * @principle Public read access for browsing, secure default for writes.
+       */
+      match /menus/{menuId} {
+        allow get, list: if true;
+
+        // CRITICAL: Cannot implement owner-only writes. The 'Menu' entity is missing an 'ownerId' field.
+        allow create: if false; // TODO: Add owner validation once the schema is updated.
+        allow update: if false; // TODO: Add owner validation once the schema is updated.
+        allow delete: if false; // TODO: Add owner validation once the schema is updated.
+
+        /**
+         * @description Publicly readable menu item information. Writes are disabled.
+         * @path /restaurants/{restaurantId}/menus/{menuId}/menuItems/{menuItemId}
+         * @allow (get) Any user can view the details of a menu item.
+         * @deny (delete) No user can delete a menu item.
+         * @principle Public read access for browsing, secure default for writes.
+         */
+        match /menuItems/{menuItemId} {
+          allow get, list: if true;
+
+          // CRITICAL: Cannot implement owner-only writes. The 'MenuItem' entity is missing an 'ownerId' field.
+          allow create: if false; // TODO: Add owner validation once the schema is updated.
+          allow update: if false; // TODO: Add owner validation once the schema is updated.
+          allow delete: if false; // TODO: Add owner validation once the schema is updated.
+        }
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // User-Owned Collections (/users)
+    // ------------------------------------------------------------------------
+
+    /**
+     * @description A user's own profile document.
+     * @path /users/{userId}
+     * @allow (create) A new user can create their own profile document if their auth UID matches the document ID.
+     * @deny (get) An authenticated user cannot read another user's profile.
+     * @deny (list) Listing all user profiles is disallowed to protect user privacy.
+     * @principle Restricts access to a user's own data tree and enforces self-creation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && isIdImmutable();
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description A user's private list of orders.
+       * @path /users/{userId}/orders/{orderId}
+       * @allow (create) An authenticated user can create a new order for themselves.
+       * @deny (list) An authenticated user cannot list orders belonging to another user.
+       * @principle Enforces document ownership and validates relational integrity on create.
+       */
+      match /orders/{orderId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isCreatingOwnedDoc(userId);
+        allow update: if isExistingOwner(userId) && isUserIdImmutable();
+        allow delete: if isExistingOwner(userId);
+
+        /**
+         * @description The items within a user's private order.
+         * @path /users/{userId}/orders/{orderId}/orderItems/{orderItemId}
+         * @allow (get) An authenticated user can read the items within their own order.
+         * @deny (update) An authenticated user cannot modify an item in another user's order.
+         * @principle Inherits ownership from the parent path and validates path consistency.
+         */
+        match /orderItems/{orderItemId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && request.resource.data.orderId == orderId;
+          allow update: if isExistingOwner(userId) && isOrderIdImmutable();
+          allow delete: if isExistingOwner(userId);
+        }
+      }
+    }
+  }
+}
